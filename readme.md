@@ -42,7 +42,7 @@ const withTimeout = timeoutSignal(controller1.signal, 5000);
 
 ### anySignal(signals)
 
-Returns an `AbortSignal` that aborts when ANY of the input signals abort. If any input signal is already aborted, the returned signal is immediately aborted.
+Returns an `AbortSignal` that aborts when ANY of the input signals abort. If any input signal is already aborted, the returned signal is immediately aborted with the reason of the first already-aborted signal in iteration order. Empty input returns a non-aborted signal.
 
 #### signals
 
@@ -52,7 +52,7 @@ The signals to monitor.
 
 ### allSignals(signals)
 
-Returns an `AbortSignal` that aborts when ALL of the input signals have aborted. The reason will be the reason from the last signal to abort.
+Returns an `AbortSignal` that aborts when ALL of the input signals have aborted. The reason comes from the last signal to abort after composition. If all inputs are already aborted, the reason comes from the last distinct input in iteration order. Duplicate signals count once. Empty input returns an immediately aborted signal.
 
 #### signals
 

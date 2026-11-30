@@ -194,6 +194,21 @@ test("allSignals handles the same signal more than once", (t) => {
   t.is(signal.reason.message, "shared");
 });
 
+test("empty signal iterables follow any and all semantics", (t) => {
+  t.false(anySignal(new Set()).aborted);
+  t.true(allSignals(new Set()).aborted);
+});
+
+test("already-aborted inputs select reasons in distinct iteration order", (t) => {
+  const first = new Error("first");
+  const second = new Error("second");
+  const a = AbortSignal.abort(first);
+  const b = AbortSignal.abort(second);
+
+  t.is(anySignal([a, b, a]).reason, first);
+  t.is(allSignals([a, b, a]).reason, second);
+});
+
 // TimeoutSignal tests
 
 test("timeoutSignal aborts on timeout", async (t) => {

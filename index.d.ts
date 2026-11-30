@@ -1,7 +1,7 @@
 /**
 Create an `AbortSignal` that aborts when ANY of the input signals abort.
 
-If any input signal is already aborted, the returned signal is immediately aborted with that signal's reason.
+If any input signal is already aborted, the returned signal is immediately aborted with the first already-aborted signal's reason in iteration order. Empty input returns a non-aborted signal.
 
 @param signals - The signals to monitor.
 @returns A signal that aborts when any input signal aborts.
@@ -25,7 +25,7 @@ export function anySignal(signals: Iterable<AbortSignal>): AbortSignal;
 /**
 Create an `AbortSignal` that aborts when ALL of the input signals have aborted.
 
-The reason will be the reason from the last signal to abort.
+The reason comes from the last signal to abort after composition. If all inputs are already aborted, the reason comes from the last distinct input in iteration order. Duplicate signals count once, and empty input returns an immediately aborted signal.
 
 @param signals - The signals to monitor.
 @returns A signal that aborts when all input signals have aborted.
