@@ -260,7 +260,7 @@ test("timeoutSignal preserves signal reason", (t) => {
   const reason = new Error("custom");
   controller.abort(reason);
 
-  t.is(signal.reason.message, "custom");
+  t.is(signal.reason, reason);
 });
 
 test('timeoutSignal timeout reason is Error("Timeout")', async (t) => {
@@ -272,4 +272,7 @@ test('timeoutSignal timeout reason is Error("Timeout")', async (t) => {
   t.true(signal.aborted);
   t.true(signal.reason instanceof Error);
   t.is(signal.reason.message, "Timeout");
+  const { reason } = signal;
+  controller.abort(new Error("later"));
+  t.is(signal.reason, reason);
 });
