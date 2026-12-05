@@ -1,19 +1,53 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="signal-compose — Compose multiple AbortSignals with AND, OR, and timeout semantics" width="720">
+  <img
+    src="docs/assets/logo.svg"
+    alt="signal-compose — Compose multiple AbortSignals with AND, OR, and timeout semantics"
+    width="720"
+  >
 </div>
 
-<p align="center"><strong>Compose multiple AbortSignals with AND, OR, and timeout semantics</strong></p>
+<p align="center">
+  <strong
+    >Compose multiple AbortSignals with AND, OR, and timeout semantics</strong
+  >
+</p>
 
 <p align="center">
-  <a href="https://github.com/mstuart/signal-compose/actions/workflows/main.yml"><img src="https://github.com/mstuart/signal-compose/actions/workflows/main.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://www.npmjs.com/package/signal-compose"><img src="https://img.shields.io/npm/v/signal-compose?label=npm" alt="npm"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node 20+">
-  <a href="https://deepwiki.com/mstuart/signal-compose"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-  <a href="https://socket.dev/npm/package/signal-compose"><img src="https://socket.dev/api/badge/npm/package/signal-compose" alt="Socket"></a>
+  <a href="https://github.com/mstuart/signal-compose/actions/workflows/main.yml"
+    ><img
+      src="https://github.com/mstuart/signal-compose/actions/workflows/main.yml/badge.svg"
+      alt="CI"
+    ></a
+  >
+  <a href="LICENSE"
+    ><img
+      src="https://img.shields.io/badge/license-MIT-blue.svg"
+      alt="License: MIT"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/signal-compose"
+    ><img
+      src="https://img.shields.io/npm/v/signal-compose?label=npm"
+      alt="npm"
+    ></a
+  >
+  <img
+    src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg"
+    alt="Node 20+"
+  >
+  <a href="https://deepwiki.com/mstuart/signal-compose"
+    ><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a
+  >
+  <a href="https://socket.dev/npm/package/signal-compose"
+    ><img
+      src="https://socket.dev/api/badge/npm/package/signal-compose"
+      alt="Socket"
+    ></a
+  >
 </p>
 
 ---
+
 ## Install
 
 ```sh
@@ -23,7 +57,7 @@ npm install signal-compose
 ## Usage
 
 ```js
-import {anySignal, allSignals, timeoutSignal} from 'signal-compose';
+import { anySignal, allSignals, timeoutSignal } from "signal-compose";
 
 const controller1 = new AbortController();
 const controller2 = new AbortController();
