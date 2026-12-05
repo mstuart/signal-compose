@@ -64,6 +64,8 @@ The signals to monitor.
 
 Returns an `AbortSignal` that aborts when either the given signal aborts or the timeout expires, whichever comes first.
 
+If the input signal wins, its original abort reason is preserved. If the timeout wins, the reason is an `Error` with message `Timeout`. A later abort of the input cannot replace the timeout reason.
+
 #### signal
 
 Type: `AbortSignal`
