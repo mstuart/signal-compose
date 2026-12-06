@@ -9,6 +9,9 @@ expectType<AbortSignal>(anySignal([controller1.signal, controller2.signal]));
 
 // AllSignals
 expectType<AbortSignal>(allSignals([controller1.signal, controller2.signal]));
+declare const generator: IterableIterator<AbortSignal>;
+expectType<AbortSignal>(anySignal(generator));
+expectType<AbortSignal>(allSignals(generator));
 
 // TimeoutSignal
 expectType<AbortSignal>(timeoutSignal(controller1.signal, 5000));

@@ -74,6 +74,9 @@ const withTimeout = timeoutSignal(controller1.signal, 5000);
 
 ## API
 
+`anySignal` and `allSignals` consume their input iterable at composition time.
+One-shot generators are supported; the iterable need not be reusable.
+
 ### anySignal(signals)
 
 Returns an `AbortSignal` that aborts when ANY of the input signals abort. If any input signal is already aborted, the returned signal is immediately aborted with the reason of the first already-aborted signal in iteration order. Empty input returns a non-aborted signal.
