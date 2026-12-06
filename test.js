@@ -199,6 +199,30 @@ test("empty signal iterables follow any and all semantics", (t) => {
   t.true(allSignals(new Set()).aborted);
 });
 
+test("composes nonempty one-shot generators", (t) => {
+  const first = new AbortController();
+  const second = new AbortController();
+  function* inputs() {
+    yield first.signal;
+    yield second.signal;
+  }
+
+  const either = anySignal(inputs());
+  const both = allSignals(inputs());
+  t.false(either.aborted);
+  t.false(both.aborted);
+
+  const firstReason = new Error("first");
+  first.abort(firstReason);
+  t.is(either.reason, firstReason);
+  t.false(both.aborted);
+
+  const secondReason = new Error("second");
+  second.abort(secondReason);
+  t.is(both.reason, secondReason);
+  t.is(either.reason, firstReason);
+});
+
 test("already-aborted inputs select reasons in distinct iteration order", (t) => {
   const first = new Error("first");
   const second = new Error("second");
