@@ -17,8 +17,8 @@ export function anySignal(signals) {
   const controller = new AbortController();
 
   const onAbort = function () {
-    controller.abort(this.reason);
     cleanup();
+    controller.abort(this.reason);
   };
 
   const cleanup = () => {
@@ -30,9 +30,6 @@ export function anySignal(signals) {
   for (const signal of signalArray) {
     signal.addEventListener("abort", onAbort, { once: true });
   }
-
-  // Clean up listeners when our signal aborts (in case aborted externally)
-  controller.signal.addEventListener("abort", cleanup, { once: true });
 
   return controller.signal;
 }
@@ -68,8 +65,8 @@ export function allSignals(signals) {
     abortedSet.add(this);
 
     if (abortedSet.size === signalArray.length) {
-      controller.abort(this.reason);
       cleanup();
+      controller.abort(this.reason);
     }
   };
 
@@ -84,8 +81,6 @@ export function allSignals(signals) {
       signal.addEventListener("abort", onAbort, { once: true });
     }
   }
-
-  controller.signal.addEventListener("abort", cleanup, { once: true });
 
   return controller.signal;
 }
@@ -116,16 +111,16 @@ export function timeoutSignal(signal, milliseconds) {
   const controller = new AbortController();
 
   const timer = setTimeout(() => {
-    controller.abort(new Error("Timeout"));
     cleanup();
+    controller.abort(new Error("Timeout"));
   }, milliseconds);
 
   timer.unref?.();
 
   const onAbort = () => {
     clearTimeout(timer);
-    controller.abort(signal.reason);
     cleanup();
+    controller.abort(signal.reason);
   };
 
   const cleanup = () => {
@@ -133,15 +128,6 @@ export function timeoutSignal(signal, milliseconds) {
   };
 
   signal.addEventListener("abort", onAbort, { once: true });
-
-  controller.signal.addEventListener(
-    "abort",
-    () => {
-      clearTimeout(timer);
-      cleanup();
-    },
-    { once: true }
-  );
 
   return controller.signal;
 }

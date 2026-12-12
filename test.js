@@ -300,3 +300,21 @@ test('timeoutSignal timeout reason is Error("Timeout")', async (t) => {
   controller.abort(new Error("later"));
   t.is(signal.reason, reason);
 });
+
+test("anySignal removes the remaining input listener once", (t) => {
+  const first = new AbortController();
+  const second = new AbortController();
+  let removes = 0;
+  const remove = second.signal.removeEventListener.bind(second.signal);
+  second.signal.removeEventListener = (...arguments_) => {
+    removes += 1;
+    remove(...arguments_);
+  };
+
+  const result = anySignal([first.signal, second.signal]);
+  result.addEventListener("abort", () => second.abort("second"));
+  first.abort("first");
+
+  t.is(result.reason, "first");
+  t.is(removes, 1);
+});
