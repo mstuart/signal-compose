@@ -31,9 +31,6 @@ export function anySignal(signals) {
     signal.addEventListener("abort", onAbort, { once: true });
   }
 
-  // Clean up listeners when our signal aborts (in case aborted externally)
-  controller.signal.addEventListener("abort", cleanup, { once: true });
-
   return controller.signal;
 }
 
@@ -85,8 +82,6 @@ export function allSignals(signals) {
     }
   }
 
-  controller.signal.addEventListener("abort", cleanup, { once: true });
-
   return controller.signal;
 }
 
@@ -133,15 +128,6 @@ export function timeoutSignal(signal, milliseconds) {
   };
 
   signal.addEventListener("abort", onAbort, { once: true });
-
-  controller.signal.addEventListener(
-    "abort",
-    () => {
-      clearTimeout(timer);
-      cleanup();
-    },
-    { once: true }
-  );
 
   return controller.signal;
 }
