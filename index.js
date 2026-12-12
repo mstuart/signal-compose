@@ -17,8 +17,8 @@ export function anySignal(signals) {
   const controller = new AbortController();
 
   const onAbort = function () {
-    controller.abort(this.reason);
     cleanup();
+    controller.abort(this.reason);
   };
 
   const cleanup = () => {
@@ -65,8 +65,8 @@ export function allSignals(signals) {
     abortedSet.add(this);
 
     if (abortedSet.size === signalArray.length) {
-      controller.abort(this.reason);
       cleanup();
+      controller.abort(this.reason);
     }
   };
 
@@ -111,16 +111,16 @@ export function timeoutSignal(signal, milliseconds) {
   const controller = new AbortController();
 
   const timer = setTimeout(() => {
-    controller.abort(new Error("Timeout"));
     cleanup();
+    controller.abort(new Error("Timeout"));
   }, milliseconds);
 
   timer.unref?.();
 
   const onAbort = () => {
     clearTimeout(timer);
-    controller.abort(signal.reason);
     cleanup();
+    controller.abort(signal.reason);
   };
 
   const cleanup = () => {

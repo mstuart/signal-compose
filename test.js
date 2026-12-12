@@ -312,6 +312,7 @@ test("anySignal removes the remaining input listener once", (t) => {
   };
 
   const result = anySignal([first.signal, second.signal]);
+  result.addEventListener("abort", () => second.abort("second"));
   first.abort("first");
 
   t.is(result.reason, "first");
